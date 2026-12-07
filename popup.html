@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post.at Enhanced</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-wrap">
+
+    <!-- Header -->
+    <div class="popup-header">
+      <div class="popup-logo">📬</div>
+      <div>
+        <div class="popup-title">Post.at Enhanced</div>
+        <div class="popup-subtitle">Tracker Einstellungen</div>
+      </div>
+    </div>
+
+    <!-- Language -->
+    <div class="section">
+      <div class="section-label">🌍 Sprache / Language</div>
+      <div class="radio-group" id="lang-group">
+        <label class="radio-option">
+          <input type="radio" name="language" value="de" checked>
+          <span class="radio-box">🇦🇹 Deutsch</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="language" value="en">
+          <span class="radio-box">🇬🇧 English</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Map Style -->
+    <div class="section">
+      <div class="section-label">🗺️ Kartenstil</div>
+      <div class="radio-group" id="map-group">
+        <label class="radio-option">
+          <input type="radio" name="mapStyle" value="street" checked>
+          <span class="radio-box">🏙️ Straße</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="mapStyle" value="satellite">
+          <span class="radio-box">🛰️ Satellit</span>
+        </label>
+        <label class="radio-option">
+          <input type="radio" name="mapStyle" value="topo">
+          <span class="radio-box">⛰️ Topo</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- AI Analysis -->
+    <div class="section">
+      <div class="section-row">
+        <div class="section-label">🤖 KI-Analyse</div>
+        <label class="toggle">
+          <input type="checkbox" id="ai-enabled">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div id="ai-options" class="ai-options hidden">
+        <div class="select-wrap">
+          <select id="ai-provider">
+            <optgroup label="🆓 Kostenlos">
+              <option value="gemini">Gemini 2.5 Flash (Google) — kostenlos</option>
+              <option value="groq">Groq / Llama 3.1 — kostenlos</option>
+              <option value="openrouter">OpenRouter / Llama 4 — kostenlos</option>
+            </optgroup>
+            <optgroup label="💳 Kostenpflichtig">
+              <option value="claude">Claude Haiku (Anthropic)</option>
+              <option value="openai">GPT-4o mini (OpenAI)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="input-wrap">
+          <input type="password" id="ai-key" placeholder="API Key eingeben…" autocomplete="off" spellcheck="false">
+          <button id="toggle-key" class="btn-icon" title="API Key anzeigen">👁️</button>
+        </div>
+        <div class="ai-hint" id="ai-hint">
+          KI analysiert deine Sendungsereignisse und gibt eine Einschätzung ab.
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Display Options -->
+    <div class="section">
+      <div class="section-label">⚙️ Anzeige</div>
+      <div class="toggle-row">
+        <span>Schätzkarte anzeigen</span>
+        <label class="toggle">
+          <input type="checkbox" id="show-map" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <div class="toggle-row">
+        <span>Zustellschätzung anzeigen</span>
+        <label class="toggle">
+          <input type="checkbox" id="show-estimate" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="status-bar" id="status-bar"></div>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
